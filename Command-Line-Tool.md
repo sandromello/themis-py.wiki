@@ -1,4 +1,4 @@
-tmscli is a command line tool for configuring themis, I do not recommend configuring and managing redis by hand, the command line tool has all the commands needed for administrating and managing the redis server for Themis.
+**tmscli** is a command line tool for configuring themis, I do not recommend configuring and managing redis by hand, the command line tool has all the commands needed for administrating and managing the redis server for Themis.
 
 ## Overview
 
@@ -21,19 +21,19 @@ tmscli is a command line tool for configuring themis, I do not recommend configu
 
 ```
 # Add a new policy with default attributes, this will match all messages sent and received
-$ tmscli -a --policy mypolicy Source any Destination any
+tmscli -a --policy mypolicy Source any Destination any
 
 # Add a new policy with one custom attribute
-$ tmscli -a --policy mycustompolicy Source any Destination any JailBy Sender+
+tmscli -a --policy mycustompolicy Source any Destination any JailBy Sender+
 
 # View policies
-$ tmscli -g --policy mycustompolicy mypolicy
+tmscli -g --policy mycustompolicy mypolicy
 # OR
-$ tmscli -g --policy all
+tmscli -g --policy all
 
 # Modify policy 
-$ tmscli -m --policy mycustompolicy JailBy SASLUsername JailAction block
+tmscli -m --policy mycustompolicy JailBy SASLUsername JailAction block
 
 # Delete policies
-$ tmscli -d --policy mycustompolicy mypolicy
+tmscli -d --policy mycustompolicy mypolicy
 ```
