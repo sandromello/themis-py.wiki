@@ -1,5 +1,4 @@
-<a name='Policies-and-Pools'/>
-## Policies and Pools
+### Policies and Pools
 
 A policy is a set of rules that strictly control the behavior of messages sent and received, the configuration is very flexible, so every policy will compare the objects of a particular connection and tries to match with Source and Destination rules in policies, for each one you can specify a group to match different conditions of a particular connection.
 
