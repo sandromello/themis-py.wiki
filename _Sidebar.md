@@ -1,6 +1,5 @@
 * [[Home]] 
 * [[Getting Started]]
-* [[Command Line Tool]]
 * [[Definitions]]
   * [[Policies and Pools|Definitions#policies-and-pools]]
   * [[Pool Benefits|Definitions#pool-benefits]]
@@ -12,3 +11,4 @@
   * [[Groups - Syntax|Definitions#group-syntax]]
   * [[Metadata|Definitions#metadata]]
   * [[Features|Definitions#features]]
+* [[Command Line Tool]]
