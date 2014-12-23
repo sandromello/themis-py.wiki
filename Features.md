@@ -10,7 +10,7 @@ This command configure all the features to the redis, so every time the milter r
 ## Features - description
 
 - **learnFeature**
-Learn feature will use the AI class to predict the rate of sent (recommended) messages (unstable)
+Predict the rate of sent messages (unstable)
 - **featuresByServerPool**
 Every behavior is separated in a different namespace, it will create a new namespace for every key created for rate limiting.
 - **learnOnlyOnce**
