@@ -10,6 +10,6 @@
   * [[Groups - Destination|Definitions#how-does-work-group-destination]]
   * [[Groups - Syntax|Definitions#group-syntax]]
   * [[Metadata|Definitions#metadata]]
-  * [[Features|Definitions#features]]
+* [[Features]]
 * [[Command Line Tool]]
 * [[Recommendations]]

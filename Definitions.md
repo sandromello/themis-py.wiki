@@ -1,5 +1,3 @@
-s **TODO: In development**
-
 <a name='policies-and-pools'/>
 ## Policies and Pools
 
@@ -66,7 +64,7 @@ Int type defining the priority of the policy
 <a name='jailby-attribute'/>
 #### JailBy attribute
 
-**Smart Jail** will match SASLUsername always, if does not found fallback to Sender. This is usefull to prevent creating redundant policies
+**Smart Jail** will match SASLUsername always, if does not found fallback to Sender. This is useful to prevent creating redundant policies
 
 - **SenderIP:** Use the sender ip address connection as object
 - **Sender:** Use the MAILFROM as object
@@ -129,9 +127,30 @@ Groups only exists to be included into Source and Destination attributes of poli
 
 ## Metadata
 
-- Explain why they useful
-- List and explain every attribute 
+Contains the information about the current and previous connection, it's only created if the Source and Destination has matched. After a new metadata is created all the data could be configured by this namespace, so if you want to change specific behavior of this object it's possible.
 
-## Features
+The attributes could be listed using the command line tool:
 
-- List and explain every feature
+```
+tmscli -a --metadata list
+```
+
+## Metadata attributes
+
+- **block_count** - How many times this object was blocked
+- **subject_repeated_count** - How many times the subject was repeated
+- **manual_block** - If the account should be manually blocked
+- **last_subject** - The last subject of this object
+- **subject_lastupdate** - The last update of the subject
+- **learningBlueMode** - Activate AI Blue learning (unstable)
+- **sentmessages_lastupdate** - N/A
+- **learningRedMode** - Active AI Red learning (unstable)
+- **blue_creation_date** - N/A
+- **learnPredictSafeValue** - N/A
+- **bypass** - Skip check for this object
+- **ip_reputation_lastupdate** - Last update of the ip reputation feature
+- **last_update** - Last update of this object
+- **learnEscalationValue** - N/A
+- **predictBy** - BLUE|RED (unstable)
+
+Check the [features](http://) for more attributes

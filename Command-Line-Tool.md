@@ -19,7 +19,7 @@
 
 More info about each item of tmscli, check the [Definitions page](http://)
 
-### Policies - Examples
+## Policies - Examples
 
 ```
 # Add a new policy with default attributes, this will match all messages sent and received
@@ -46,7 +46,7 @@ tmscli -d --policy mycustompolicy mypolicy blockpolicy
 tmscli --help policy
 ```
 
-### Group - Examples
+## Group - Examples
 
 ```
 # Add a new group named outbound_domains with @mydomain.tld and mydomain02.tld, this group could be used in Destination policy
@@ -82,7 +82,7 @@ tmscli -d --group outbound_domains source_groups
 tmscli --help group
 ```
 
-### Pool - Examples
+## Pool - Examples
 
 ```
 # Add a new pool named outbound within servers server01.tld and server02.tld and associate with a policy
@@ -106,7 +106,7 @@ tmscli -d --policy outbound:default
 tmscli -d --pool outbound
 ```
 
-### Action Headers - Examples
+## Action Headers - Examples
 
 ```
 # Create a new policy
@@ -129,7 +129,7 @@ tmscli -d --actionheaders default Received-SPF
 tmscli -d --actionheaders default --clear
 ```
 
-### Features - Examples
+## Features - Examples
 
 ```
 # Configure a global features in redis server
@@ -156,7 +156,7 @@ tmscli -g --features list
 tmscli -d --features mypolicy
 ```
 
-### Metadata - Examples
+## Metadata - Examples
 
 ```
 # Set a new metadata, must use the correct namespace to match
@@ -171,7 +171,7 @@ tmscli -g --metadata AI:metadata:admin@mydomain.tld
 # Delete - Check utility examples bellow
 ```
 
-### Utility - Examples
+## Utility - Examples
 
 ```
 # List keys using wildcard.
