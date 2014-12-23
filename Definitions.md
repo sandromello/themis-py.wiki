@@ -59,14 +59,14 @@ Int type defining the priority of the policy
 
 ##### JailBy attribute
 
+**Smart Jail** will match SASLUsername always, if does not found fallback to Sender. This is usefull to prevent creating redundant policies
+
 - **SenderIP:** Use the sender ip address connection as object
 - **Sender:** Use the MAILFROM as object
-- **Sender+:** Use SASLUsername if it's present, otherwise use the MAILFROM as object
+- **Sender+:** Use SASLUsername if it's present, otherwise use the MAILFROM as object (Smart Jail)
 - **SenderDomain:** Use the domain on MAILFROM as object
-- **SenderDomain+:** Use the domain on SASLUsername if it's present, otherwise use the domain of the MAILFROM as object
+- **SenderDomain+:** Use the domain on SASLUsername if it's present, otherwise use the domain of the MAILFROM as object (Smart Jail)
 - **SASLUsername:** Use the name of the user authenticated by SMTP instead of MAILFROM
-
-**Note:** Sender+ always match something, SASLUsername only match authenticated users
 
 ##### JailAction attribute
 
@@ -88,9 +88,28 @@ Boolean value, accept TRUE or FALSE in upper case
 
 ### Group
 
-- Explain what kind of objects could created on groups
-- Reserved words
-- How groups works, loop, etc
+Groups only exists to be included into Source and Destination attributes of policies. 
+
+##### How does it work when a group is in place on Source?
+
+- The milter tries to match the source group with MAILFROM* object in a redis [SET](http://redis.io/commands/set)
+- Fallback to an iteration through the set, if the object is not found in the redis **SET**
+- Tries to match an ip address with the MAILFROM object.
+
+* The MAILFROM is changed acording to the configuration in JailBy, it could be a domain, a full account or an ip address.
+
+##### How does it work when a group is in place on Destination?
+
+- The milter tries to match the destination group with TO (recipients) object
+- Iterate through the list of recipients trying to found a match with destination group
+
+**Important:** The Destination attribute only validates the domain, so you should only include domains to the groups
+
+##### The groups accept the following syntax:
+
+- **account@domain.tld** - Matchs a full account object
+- **@domain.tld** - Matchs a domain object
+- **a.b.c.d/CIDR** - Matchs an ipv4 address
 
 ### Metadata
 
