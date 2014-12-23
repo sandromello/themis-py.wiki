@@ -4,18 +4,18 @@ Before we start dive into the details, we need to know the therminology that wil
 
 ### Terminology
 
-- Namespace - Each key inside a redis server is called namespace
-- Object - The metadata information about a particular connection: sender, recipient, ip address, ...
-- Policy - A policy is compared with objects to control the behavior of a message
-- Groups - A group it's bind with a policy, they will be used to match with objects
-- Metadata - For each match of source and destination, a metadata key is created. It contains data about the state of the current connection
-- Pools - It's a group of server(s) in a particular policy that it's only used by it's members
-- Features - Used to control the configuration from the milter
+- **Namespace** - Each key inside a redis server is called namespace.
+- **Object** - The metadata information about a particular connection: sender, recipient, ip address, etc.
+- **Policy** - A policy is compared with objects to control the behavior of a message.
+- **Groups** - A group it's bind with a policy, they will be used to match with objects.
+- **Metadata** - For each match of source and destination, a metadata key is created. It contains data about the state of the current connection.
+- **Pools** - It's a set of servers for running isolated policies.
+- **Features** - Used to control the configuration from the milter.
 
 ### Project Overview
 
 The project is divided in two packages, themis-core and themis, the first one, only provides library and the proper tools for configuring themis.
-The second package is a daemon that uses the configuration stored in the redis server and all it's library, themis-core could be installed separated and installed locally, provides the command line **tmscli**, which could be used to configure a remote redis-server.
+The second package is a daemon that uses the configuration stored in the redis server and all it's library, themis-core could be installed separated and installed locally, provides the command line [tmscli](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool), which could be used to configure a remote redis-server.
 
 The redis server was chosen because the data must be written and retrieved very fast from the milter, most data should be volatile for this kind of environment and this should not be a problem.
 
@@ -24,7 +24,7 @@ The inteligence of the themis relies on the policies, providing mechanisms to st
 ### Installing
 
 It's only tested and packaged with ubuntu, in the near future it will be available on other plataforms
-Check the [Quick Start](http://)
+Check the [Quick Start Guide](http://)
 
 ### Configuring
 
@@ -36,7 +36,7 @@ The cli command provides a help for each item configured, so let's see an exampl
 tmscli -a --policy default Source any Destination any
 ```
 
-This command will add a policy with name "default" and match every sent and receive message. For more details check the proper [documentation](http://)
+This command will add a policy with name "default" and match every sent and receive message. For more details check the command line [reference](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool)
 
 ### Running
 
