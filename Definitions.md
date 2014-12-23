@@ -1,21 +1,21 @@
 **TODO: In development**
 
 <a name='policies-and-pools'/>
-### Policies and Pools
+## Policies and Pools
 
 A policy is a set of rules that strictly control the behavior of messages sent and received, the configuration is very flexible, so every policy will compare the objects of a particular connection and tries to match with Source and Destination rules in policies, for each one you can specify a group to match different conditions of a particular connection.
 
 A connection to milter will loop for all the policies configured on the system, to save resources you could use pools of policies
 A pool is a set of server names for running isolated policies, each pool could have multiple policies. How does it work?
 
-##### For every new connection
+#### For every new connection
 
 - The milter get the hostname of the MTA that is establishing the connection;
 - Certifies that the the server belongs to a pool;
 - Execute every policy on that corresponding pool ONLY.
 
 <a name='pool-benefits'/>
-##### What are the benefits of using pools?
+#### What are the benefits of using pools?
 
 - Saving resources: preveting the execution of policies that does not belong to a particular connection;
 - Segment the logic of MTA's: this way it's possible to have groups of policies: outbound, inbound, dedicated_servers, etc;
@@ -23,7 +23,7 @@ A pool is a set of server names for running isolated policies, each pool could h
 - Connections that don't belong to a particular policy should not be executed and scramble the data.
 
 <a name='policies-attributes'/>
-#### Policies - attributes
+## Policies - attributes
 
 As stated before, the policies strictly control the behavior of messages, that control comes over the attributes, each attribute control a specific behavior of a particular connection, the list bellow has the description of each attribute:
 
@@ -48,23 +48,23 @@ As stated before, the policies strictly control the behavior of messages, that c
 - **SPF** - Activate SPF validation
 
 <a name='policies-attributes-values'/>
-#### Policies - attribute values
+## Policies - attribute values
 
 It's not necessary to set all the attributes above, there only two attributes required: Source and Destination, after the creation it's possible to see the default values of all attributes, check the [command line reference guide](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool) for examples.
 
 <a name='type-attribute'/>
-##### Type attribute
+#### Type attribute
 
 - **bypass:** It will bypass the connection only if the Source has match
 - **bypass+:** It will bypass the connection if the Source and Destination match
 - **regular:** A regular policy
 
 <a name='prio-attribute'/>
-##### Priority attribute
+#### Priority attribute
 Int type defining the priority of the policy
 
 <a name='jailby-attribute'/>
-##### JailBy attribute
+#### JailBy attribute
 
 **Smart Jail** will match SASLUsername always, if does not found fallback to Sender. This is usefull to prevent creating redundant policies
 
@@ -76,35 +76,35 @@ Int type defining the priority of the policy
 - **SASLUsername:** Use the name of the user authenticated by SMTP instead of MAILFROM
 
 <a name='jailaction-attribute'/>
-##### JailAction attribute
+#### JailAction attribute
 
 - **block** - Block the connection, the user will receive an error sending the e-mail
 - **hold** - Hold the message in postfix hold queue
 - **monitor** - Accept the connection and don't do nothing
 
 <a name='replydata-attribute'/>
-##### ReplyData attribute
+#### ReplyData attribute
 The message to sent when the client is blocked, must include the placeholder "%s"
 
 <a name='probation-attributes'/>
-##### Probation attributes
+#### Probation attributes
 Float type defining the time of probation in hours
 
 <a name='source-destination-attribute'/>
-##### Source/Destination
+#### Source/Destination
 It's possible to specify a keyword "any" that reference to any kind of object or add a group name, this group should be created first
 
 <a name='booleans-attributes'/>
-##### Enable/OnlyHeaders/CountRCPT/RequestsMon/SPF
+#### Enable/OnlyHeaders/CountRCPT/RequestsMon/SPF
 Boolean value, accept TRUE or FALSE in upper case
 
 <a name='group'/>
-### Group
+## Group
 
 Groups only exists to be included into Source and Destination attributes of policies. 
 
 <a name='how-does-work-group-source'/>
-##### How does it work when a group is in place on Source?
+#### How does it work when a group is in place on Source?
 
 - The milter tries to match the source group with MAILFROM* object in a redis [SET](http://redis.io/commands/set)
 - Fallback to an iteration through the set, if the object is not found in the redis **SET**
@@ -113,7 +113,7 @@ Groups only exists to be included into Source and Destination attributes of poli
 * The MAILFROM is changed acording to the configuration in JailBy, it could be a domain, a full account or an ip address.
 
 <a name='how-does-work-group-destination'/>
-##### How does it work when a group is in place on Destination?
+#### How does it work when a group is in place on Destination?
 
 - The milter tries to match the destination group with TO (recipients) object
 - Iterate through the list of recipients trying to found a match with destination group
@@ -121,17 +121,17 @@ Groups only exists to be included into Source and Destination attributes of poli
 **Important:** The Destination attribute only validates the domain, so you should only include domains to the groups
 
 <a name='group-syntax'/>
-##### The groups accept the following syntax:
+#### The groups accept the following syntax:
 
 - **account@domain.tld** - Matchs a full account object
 - **@domain.tld** - Matchs a domain object
 - **a.b.c.d/CIDR** - Matchs an ipv4 address
 
-### Metadata
+## Metadata
 
 - Explain why they useful
 - List and explain every attribute 
 
-### Features
+## Features
 
 - List and explain every feature
