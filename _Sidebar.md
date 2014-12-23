@@ -1,6 +1,6 @@
 * [[Home]] 
 * [[Getting Started]]
-
+* [[Command Line Tool]]
 * [[Definitions]]
   * [[Policies and Pools|Definitions#policies-and-pools]]
   * [[Pool Benefits|Definitions#pool-benefits]]
