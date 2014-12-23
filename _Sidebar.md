@@ -12,4 +12,4 @@
   * [[Metadata|Definitions#metadata]]
   * [[Features|Definitions#features]]
 * [[Command Line Tool]]
-* [[Tips]]
+* [[Recommendations]]
