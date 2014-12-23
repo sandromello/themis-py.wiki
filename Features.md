@@ -1,5 +1,5 @@
 Features are useful to activate and desactivate behaviors of themis, this save resources for unnecessary features on your environment.
-The milter by default uses features of the file config.yaml, usualy located in /etc/themis/config.yaml. It's possible to load the features dinamically in redis, you could use the command line tool for achieve the desired behavior:
+The milter by default uses features from the file config.yaml, usualy located in /etc/themis/config.yaml. It's possible to load the features dinamically in redis, you could use the command line tool to achieve the desired behavior:
 
 `'`
 tmscli -a --features global
