@@ -2,4 +2,4 @@
 * [[Getting Started]]
 
 * [[Definitions]]
-  * [[policies-and-pools|How-To-Use#wiki-policies-and-pools]]
+  * [[Policies-and-Pools|How-To-Use#policies-and-pools]]
