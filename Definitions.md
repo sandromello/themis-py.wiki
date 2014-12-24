@@ -153,4 +153,4 @@ tmscli -a --metadata list
 - **learnEscalationValue** - N/A
 - **predictBy** - BLUE|RED (unstable)
 
-Check the [features](http://) for more attributes
+Check the [features](https://github.com/sandromello/themis-py/wiki/Features) for more attributes

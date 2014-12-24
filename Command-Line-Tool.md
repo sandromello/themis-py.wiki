@@ -19,6 +19,7 @@
 
 More info about each item of tmscli, check the [Definitions page](http://)
 
+<a name='policies-examples'/>
 ## Policies - Examples
 
 ```
@@ -46,6 +47,7 @@ tmscli -d --policy mycustompolicy mypolicy blockpolicy
 tmscli --help policy
 ```
 
+<a name='group-examples'/>
 ## Group - Examples
 
 ```
@@ -82,6 +84,7 @@ tmscli -d --group outbound_domains source_groups
 tmscli --help group
 ```
 
+<a name='pool-examples'/>
 ## Pool - Examples
 
 ```
@@ -106,6 +109,7 @@ tmscli -d --policy outbound:default
 tmscli -d --pool outbound
 ```
 
+<a name='actionheaders-examples'/>
 ## Action Headers - Examples
 
 ```
@@ -129,6 +133,7 @@ tmscli -d --actionheaders default Received-SPF
 tmscli -d --actionheaders default --clear
 ```
 
+<a name='features-examples'/>
 ## Features - Examples
 
 ```
@@ -156,6 +161,7 @@ tmscli -g --features list
 tmscli -d --features mypolicy
 ```
 
+<a name='metadata-examples'/>
 ## Metadata - Examples
 
 ```
@@ -171,6 +177,7 @@ tmscli -g --metadata AI:metadata:admin@mydomain.tld
 # Delete - Check utility examples bellow
 ```
 
+<a name='utility-examples'/>
 ## Utility - Examples
 
 ```

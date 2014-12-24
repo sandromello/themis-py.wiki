@@ -24,7 +24,7 @@ The inteligence of the themis relies on the policies, providing mechanisms to st
 ### Installing
 
 It's only tested and packaged with ubuntu, in the near future it will be available on other plataforms
-Check the [Quick Start Guide](http://)
+Check the [Quick Start Guide](https://github.com/sandromello/themis-py#quick-start-guide)
 
 ### Configuring
 
@@ -36,7 +36,7 @@ The cli command provides a help for each item configured, so let's see an exampl
 tmscli -a --policy default Source any Destination any
 ```
 
-This command will add a policy with name "default" and match every sent and receive message. For more details check the command line [reference](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool)
+This command will add a policy with name "default" and match every sent and receive message. For more details check the [command line reference](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool)
 
 ### Running
 
