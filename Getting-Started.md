@@ -25,7 +25,7 @@ The inteligence of the themis relies on the policies, providing mechanisms to st
 It's only tested and packaged with ubuntu, in the near future it will be available on other plataforms.
 Check the [Quick Start Guide](https://github.com/sandromello/themis-py#quick-start-guide)
 
-There's an image on Docker also. [More info](https://registry.hub.docker.com/u/sandromello/themis/)
+There's an [image on Docker](https://registry.hub.docker.com/u/sandromello/themis/) also.
 
 ### Configuring
 
