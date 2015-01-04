@@ -14,21 +14,22 @@ Before we start dive into the details, we need to know the therminology that wil
 
 ### Project Overview
 
-The project is divided in two packages, themis-core and themis, the first one, only provides library and the proper tools for configuring themis.
-The second package is a daemon that uses the configuration stored in the redis server and all it's library, themis-core could be installed separated and installed locally, provides the command line [tmscli](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool), which could be used to configure a remote redis-server.
+The project is divided in two packages, themis-core and themis, the first one, only provides library and the proper tools for configuring themis. The second package puts all together using [pymilter](http://pythonhosted.org/pymilter) to provide the desired behavior of a common milter. themis-core could be installed separated and installed locally, provides the command line [tmscli](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool), which could be used to configure a remote redis-server.
 
-The redis server was chosen because the data must be written and retrieved very fast from the milter, most data should be volatile for this kind of environment and this should not be a problem.
+The redis server was chosen because the data must be written and retrieved very fast from the milter, most part of the data should be volatile for this kind of environment and that should not be a problem.
 
-The inteligence of the themis relies on the policies, providing mechanisms to strictly control every message sent and received, the metadata created when the source and destination of a particular policy matches have important data about the previous and the current request, could be use for bypass the object or manually blocking it. Each policy control the aspect of how the object will be treated at the end of the connection.
+The inteligence of the themis relies on the policies, providing mechanisms to strictly control every message sent and received, the metadata created when the source and destination of a particular policy matches has important data about the previous and the current request, could be used to bypass the object or manually block it. Each policy control the aspect of how the object will be treated at the end of the connection.
 
 ### Installing
 
-It's only tested and packaged with ubuntu, in the near future it will be available on other plataforms
+It's only tested and packaged with ubuntu, in the near future it will be available on other plataforms.
 Check the [Quick Start Guide](https://github.com/sandromello/themis-py#quick-start-guide)
+
+There's an image on Docker also. [More info](https://registry.hub.docker.com/u/sandromello/themis/)
 
 ### Configuring
 
-All the configuration of themis is stored in redis server, but instead of manually configuring all the aspects of how the themis works, I recommend using the command line **tmscli**.
+All the configuration of themis is stored in redis server, but instead of manually configuring all the aspects of how Themis works, I recommend using the command line **tmscli**.
 
 The cli command provides a help for each item configured, so let's see an example in action:
 
@@ -40,7 +41,7 @@ This command will add a policy with name "default" and match every sent and rece
 
 ### Running
 
-Themis it's a daemon that runs by default on port 8440 (could be change), you could start the daemon using the **service** command in Ubuntu
+Themis it's a daemon that runs by default on port 8440 (configurable), you could start the daemon using the **service** command in Ubuntu
 
 ```service themisd start```
 

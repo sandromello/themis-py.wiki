@@ -3,10 +3,11 @@
 
 A policy is a set of rules that strictly control the behavior of messages sent and received, the configuration is very flexible, so every policy will compare the objects of a particular connection and tries to match with Source and Destination rules in policies, for each one you can specify a group to match different conditions of a particular connection.
 
-A connection to milter will loop for all the policies configured on the system, to save resources you could use pools of policies
-A pool is a set of server names for running isolated policies, each pool could have multiple policies. How does it work?
+A connection to milter will loop for all the policies configured on the system, to save resources you could use pools of policies.
+A pool is a set of server names for running isolated policies, each pool could have multiple policies. 
 
-#### For every new connection
+### How does it work?
+#### For every new connection:
 
 - The milter get the hostname of the MTA that is establishing the connection;
 - Certifies that the the server belongs to a pool;
@@ -23,7 +24,7 @@ A pool is a set of server names for running isolated policies, each pool could h
 <a name='policies-attributes'/>
 ## Policies - attributes
 
-As stated before, the policies strictly control the behavior of messages, that control comes over the attributes, each attribute control a specific behavior of a particular connection, the list bellow has the description of each attribute:
+As stated before, the policies strictly control the behavior of messages, which comes over the attributes, each attribute control a specific behavior of a particular connection, the list bellow has the description of each attribute:
 
 - **Source** - Match the FROM of a connection
 - **Destination** - Match the TO of a connection
@@ -39,11 +40,11 @@ As stated before, the policies strictly control the behavior of messages, that c
 - **StopHere** - Stop processing additional policies
 - **RequestsMon** - Monitor the requests of this policy
 - **SubjectProbation** - Time (hours) in which the data stored for the feature subjectReputationFeature should be maintained 
-- **CountSentProbation** - Time (hours) in which the data stored for the feature countSentMessagesFeature should be maintained 
+- **CountSentProbation** - Time (hours) in which the data stored for sent messages by object should be maintained 
 - **IpProbation** - Time (hours) in which the data stored for the feature ipReputationFeature should be maintained 
 - **BlockProbation** - Time (hours) in which the data stored for the feature rateReputationFeature should be maintained
 - **ActionHeaders** - Tries to match a header in a message and then add a new header to the current message
-- **SPF** - Activate SPF validation
+- **SPF** - Activate SPF validation. It will add a header with the status on every processed message. E.g.: Received-SPF : fail
 
 <a name='policies-attributes-values'/>
 ## Policies - attribute values
@@ -68,9 +69,9 @@ Int type defining the priority of the policy
 
 - **SenderIP:** Use the sender ip address connection as object
 - **Sender:** Use the MAILFROM as object
-- **Sender+:** Use SASLUsername if it's present, otherwise use the MAILFROM as object (Smart Jail)
+- **Sender+:** Smart Jail by sender
 - **SenderDomain:** Use the domain on MAILFROM as object
-- **SenderDomain+:** Use the domain on SASLUsername if it's present, otherwise use the domain of the MAILFROM as object (Smart Jail)
+- **SenderDomain+:** Smart Jail by domain
 - **SASLUsername:** Use the name of the user authenticated by SMTP instead of MAILFROM
 
 <a name='jailaction-attribute'/>
@@ -108,15 +109,15 @@ Groups only exists to be included into Source and Destination attributes of poli
 - Fallback to an iteration through the set, if the object is not found in the redis **SET**
 - Tries to match an ip address with the MAILFROM object.
 
-* The MAILFROM is changed acording to the configuration in JailBy, it could be a domain, a full account or an ip address.
+\* The MAILFROM is changed acording to the configuration in JailBy, it could be a domain, a full account or an ip address.
 
 <a name='how-does-work-group-destination'/>
 #### How does it work when a group is in place on Destination?
 
 - The milter tries to match the destination group with TO (recipients) object
-- Iterate through the list of recipients trying to found a match with destination group
+- Iterate through the list of recipients trying to found one match with destination group
 
-**Important:** The Destination attribute only validates the domain, so you should only include domains to the groups
+**Important:** The Destination attribute only validates the domain, so you should only include domains to the groups.
 
 <a name='group-syntax'/>
 #### The groups accept the following syntax:
@@ -142,15 +143,15 @@ tmscli -a --metadata list
 - **manual_block** - If the account should be manually blocked
 - **last_subject** - The last subject of this object
 - **subject_lastupdate** - The last update of the subject
-- **learningBlueMode** - Activate AI Blue learning (unstable)
-- **sentmessages_lastupdate** - N/A
-- **learningRedMode** - Active AI Red learning (unstable)
-- **blue_creation_date** - N/A
-- **learnPredictSafeValue** - N/A
+- **learningBlueMode** - AI feature (unstable)
+- **sentmessages_lastupdate** - The last update of a sent message
+- **learningRedMode** - AI feature (unstable)
+- **blue_creation_date** - AI feature (unstable)
+- **learnPredictSafeValue** - AI feature (unstable)
 - **bypass** - Skip check for this object
 - **ip_reputation_lastupdate** - Last update of the ip reputation feature
 - **last_update** - Last update of this object
-- **learnEscalationValue** - N/A
-- **predictBy** - BLUE|RED (unstable)
+- **learnEscalationValue** - AI feature (unstable)
+- **predictBy** - AI feature (unstable)
 
 Check the [features](https://github.com/sandromello/themis-py/wiki/Features) for more attributes
