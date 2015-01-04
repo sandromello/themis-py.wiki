@@ -106,7 +106,7 @@ Groups only exists to be included into Source and Destination attributes of poli
 #### How does it work when a group is in place on Source?
 
 - The milter tries to match the source group with MAILFROM* object in a redis [SET](http://redis.io/commands/set)
-- Fallback to an iteration through the set, if the object is not found in the redis **SET**
+- Fallback to an iteration through the set, if the object is not found in the redis [SET](http://redis.io/commands/set)
 - Tries to match an ip address with the MAILFROM object.
 
 \* The MAILFROM is changed acording to the configuration in JailBy, it could be a domain, a full account or an ip address.

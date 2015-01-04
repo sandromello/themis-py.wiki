@@ -26,7 +26,7 @@ Under development - N/A
 - **ipReputationDecreaseValue**
 Under development - N/A
 - **spfStrictRejectFeature**
-If this feature is turned on, the action will be executed if the result of spf check is 'softfail', 'fail', 'neutral', '' or 'none'
+If this feature is turned on, the **milter action** will be executed if the result of spf check is 'softfail', 'fail', 'neutral', '' or 'none', otherwise it will be triggered only if 'fail' is found.
 - **global_conditions**
 The conditions to rate limit a object globally, by default the JailSpec of a policy is NULL, so it will use this value to rate limit objects
 - **ipReputationHitValue**
