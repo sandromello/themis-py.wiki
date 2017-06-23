@@ -167,6 +167,7 @@ tmscli -d --features mypolicy
 ```
 
 <a name='metadata-examples'/>
+
 ## Metadata - Examples
 
 ```
@@ -183,6 +184,7 @@ tmscli -g --metadata AI:metadata:admin@mydomain.tld
 ```
 
 <a name='utility-examples'/>
+
 ## Utility - Examples
 
 ```
