@@ -25,6 +25,7 @@ A pool is a set of server names for running isolated policies, each pool could h
 - Connections that don't belong to a particular policy should not be executed and scramble the data.
 
 <a name='policies-attributes'/>
+
 ## Policies - attributes
 
 As stated before, the policies strictly control the behavior of messages, which comes over the attributes, each attribute control a specific behavior of a particular connection, the list bellow has the description of each attribute:
