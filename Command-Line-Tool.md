@@ -20,6 +20,7 @@
 More info about each item of tmscli, check the [Definitions page](http://)
 
 <a name='policies-examples'/>
+
 ## Policies - Examples
 
 ```
@@ -48,6 +49,7 @@ tmscli --help policy
 ```
 
 <a name='group-examples'/>
+
 ## Group - Examples
 
 ```
@@ -85,6 +87,7 @@ tmscli --help group
 ```
 
 <a name='pool-examples'/>
+
 ## Pool - Examples
 
 ```
@@ -110,6 +113,7 @@ tmscli -d --pool outbound
 ```
 
 <a name='actionheaders-examples'/>
+
 ## Action Headers - Examples
 
 ```
@@ -134,6 +138,7 @@ tmscli -d --actionheaders default --clear
 ```
 
 <a name='features-examples'/>
+
 ## Features - Examples
 
 ```
