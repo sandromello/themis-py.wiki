@@ -8,6 +8,7 @@ A connection to milter will loop for all the policies configured on the system, 
 A pool is a set of server names for running isolated policies, each pool could have multiple policies. 
 
 ### How does it work?
+
 #### For every new connection:
 
 - The milter get the hostname of the MTA that is establishing the connection;
@@ -15,6 +16,7 @@ A pool is a set of server names for running isolated policies, each pool could h
 - Execute every policy on that corresponding pool ONLY.
 
 <a name='pool-benefits'/>
+
 #### What are the benefits of using pools?
 
 - Saving resources: preveting the execution of policies that does not belong to a particular connection;
@@ -48,11 +50,13 @@ As stated before, the policies strictly control the behavior of messages, which 
 - **SPF** - Activate SPF validation. It will add a header with the status on every processed message. E.g.: Received-SPF : fail
 
 <a name='policies-attributes-values'/>
+
 ## Policies - attribute values
 
 It's not necessary to set all the attributes above, there only two attributes required: Source and Destination, after the creation it's possible to see the default values of all attributes, check the [command line reference guide](https://github.com/sandromello/themis-py/wiki/Command-Line-Tool) for examples.
 
 <a name='type-attribute'/>
+
 #### Type attribute
 
 - **bypass:** It will bypass the connection only if the Source has match
@@ -60,10 +64,12 @@ It's not necessary to set all the attributes above, there only two attributes re
 - **regular:** A regular policy
 
 <a name='prio-attribute'/>
+
 #### Priority attribute
 Int type defining the priority of the policy
 
 <a name='jailby-attribute'/>
+
 #### JailBy attribute
 
 **Smart Jail** will match SASLUsername always, if does not found fallback to Sender. This is useful to prevent creating redundant policies
@@ -76,6 +82,7 @@ Int type defining the priority of the policy
 - **SASLUsername:** Use the name of the user authenticated by SMTP instead of MAILFROM
 
 <a name='jailaction-attribute'/>
+
 #### JailAction attribute
 
 - **block** - Block the connection, the user will receive an error sending the e-mail
@@ -83,27 +90,37 @@ Int type defining the priority of the policy
 - **monitor** - Accept the connection and don't do nothing
 
 <a name='replydata-attribute'/>
+
 #### ReplyData attribute
+
 The message to sent when the client is blocked, must include the placeholder "%s"
 
 <a name='probation-attributes'/>
+
 #### Probation attributes
+
 Float type defining the time of probation in hours
 
 <a name='source-destination-attribute'/>
+
 #### Source/Destination
+
 It's possible to specify a keyword "any" that reference to any kind of object or add a group name, this group should be created first
 
 <a name='booleans-attributes'/>
+
 #### Enable/OnlyHeaders/CountRCPT/RequestsMon/SPF
+
 Boolean value, accept TRUE or FALSE in upper case
 
 <a name='group'/>
+
 ## Group
 
 Groups only exists to be included into Source and Destination attributes of policies. 
 
 <a name='how-does-work-group-source'/>
+
 #### How does it work when a group is in place on Source?
 
 - The milter tries to match the source group with MAILFROM* object in a redis [SET](http://redis.io/commands/set)
@@ -113,6 +130,7 @@ Groups only exists to be included into Source and Destination attributes of poli
 \* The MAILFROM is changed acording to the configuration in JailBy, it could be a domain, a full account or an ip address.
 
 <a name='how-does-work-group-destination'/>
+
 #### How does it work when a group is in place on Destination?
 
 - The milter tries to match the destination group with TO (recipients) object
@@ -121,6 +139,7 @@ Groups only exists to be included into Source and Destination attributes of poli
 **Important:** The Destination attribute only validates the domain, so you should only include domains to the groups.
 
 <a name='group-syntax'/>
+
 #### The groups accept the following syntax:
 
 - **account@domain.tld** - Matchs a full account object
